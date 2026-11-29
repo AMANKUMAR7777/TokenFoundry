@@ -50,11 +50,12 @@ Measured on a GTX 1650 (4 GB) and Core i5-4570 with 12 GB RAM using the
 | Qwen 3 4B | 15.1 tok/s | 72% |
 | Llama 3.1 8B | 18.1 tok/s | 92% |
 | Gemma 2 9B | 6.8 tok/s | 62% |
+| Qwen 2.5 Coder 14B | 3.05 tok/s | 52% |
 
-The model files on this PC were on a USB drive. The Llama 3.1 run took 147
-seconds to load, and the successful Gemma 2 run took 223 seconds. Use the
-keep-loaded setting to reduce repeated load times when working with one model.
-The 14B preset has no measured result on this PC yet.
+The model files on this PC were on a USB drive. Cold loads took 147 seconds
+for Llama 3.1, 223 seconds for Gemma 2, and 520 seconds for Qwen 2.5 Coder.
+Use the keep-loaded setting to reduce repeated load times when working with
+one model.
 
 Other local Ollama models appear in the model picker after installation. The library accepts custom local Ollama tags. For local GGUF files, use [Ollama's Modelfile import](https://docs.ollama.com/import) and select the resulting installed model.
 
