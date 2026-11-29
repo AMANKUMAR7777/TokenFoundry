@@ -33,7 +33,7 @@ def main():
         return 1
     lock = QLockFile(str(directory / "workspace.lock"))
     lock.setStaleLockTime(0)
-    if not lock.tryLock():
+    if not lock.tryLock(0):
         QMessageBox.warning(None, "TokenFoundry", "This workspace is already open or unavailable.")
         return 1
     try:
