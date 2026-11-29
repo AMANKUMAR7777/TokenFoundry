@@ -26,6 +26,7 @@ py -3 -m venv .venv
 - Start a new session with **Ctrl+N**. Sessions, settings, and recent throughput measurements are stored in a local workspace file.
 - Open **Runtime** for token generation speed, time to first text, model load time, quantization, and estimated GPU placement. **Run benchmark** runs a repeatable 128-token generation workload with the active model and context.
 - Press **Esc** or choose **Stop** to cancel a request. A partial chat reply stays in the session.
+- Closing TokenFoundry asks Ollama to unload the models used in that app session and release their GPU memory.
 
 The desktop app connects to Ollama on `127.0.0.1:11434`. Installed local models work offline. A model download requires network access through Ollama. Model output is shown as text and Markdown. File changes require a review and an explicit apply action.
 

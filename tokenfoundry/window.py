@@ -67,6 +67,10 @@ class MainWindow(QMainWindow):
         self.placement_request = None
         self.task = None
         self.task_kind = ""
+        self.used_models = set()
+        self.unload_requests = set()
+        self.shutdown_timer = QTimer(self, singleShot=True)
+        self.shutdown_timer.timeout.connect(self.finish_shutdown)
         self.attachments = {}
         self.edit_file = None
         self.drafts = {}
@@ -784,6 +788,7 @@ class MainWindow(QMainWindow):
         if "thinking" in model.get("capabilities", []):
             payload["think"] = False
         self.task = self.engine.request("chat", payload, stream=True)
+        self.used_models.add(self.task_name)
         self.task.event.connect(self.generation_event)
         self.task.completed.connect(self.generation_finished)
         self.task.failed.connect(self.generation_failed)
@@ -895,6 +900,36 @@ class MainWindow(QMainWindow):
             self.persist()
 
     def closeEvent(self, event):
+        if self.unload_requests:
+            event.ignore()
+            return
         self.stop()
         self.persist()
-        super().closeEvent(event)
+        if not self.used_models:
+            super().closeEvent(event)
+            return
+
+        # Keep Qt's event loop alive until Ollama receives the unload requests.
+        event.ignore()
+        self.poller.stop()
+        self.setEnabled(False)
+        self.report("Releasing models…")
+        for model in self.used_models:
+            request = self.engine.unload_model(model)
+            self.unload_requests.add(request)
+            request.completed.connect(lambda request=request: self.unload_finished(request))
+            request.failed.connect(lambda _error, request=request: self.unload_finished(request))
+        self.used_models.clear()
+        self.shutdown_timer.start(5500)
+
+    def unload_finished(self, request):
+        self.unload_requests.remove(request)
+        if not self.unload_requests:
+            self.finish_shutdown()
+
+    def finish_shutdown(self):
+        self.shutdown_timer.stop()
+        for request in self.unload_requests:
+            request.abort()
+        self.unload_requests.clear()
+        self.close()

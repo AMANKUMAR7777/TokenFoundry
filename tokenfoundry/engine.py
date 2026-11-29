@@ -198,6 +198,9 @@ class Ollama(QObject):
         self.network = QNetworkAccessManager(self)
         self.network.setProxy(QNetworkProxy(QNetworkProxy.ProxyType.NoProxy))
 
+    def unload_model(self, model):
+        return self.request("generate", {"model": model, "keep_alive": 0, "stream": False})
+
     def request(self, route, payload=None, *, stream=False):
         req = QNetworkRequest(QUrl(ENDPOINT + "/api/" + route))
         req.setAttribute(
