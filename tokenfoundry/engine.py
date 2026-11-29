@@ -204,8 +204,9 @@ class Ollama(QObject):
             QNetworkRequest.Attribute.RedirectPolicyAttribute,
             QNetworkRequest.RedirectPolicy.ManualRedirectPolicy,
         )
-        # Ollama can go quiet while loading a model or verifying downloaded weights.
-        req.setTransferTimeout(310_000 if stream else 5_000)
+        # Cold model loads can be lengthy when the weights are on a slow disk.
+        timeout = 900_000 if route == "chat" else 310_000 if stream else 5_000
+        req.setTransferTimeout(timeout)
         if payload is None:
             reply = self.network.get(req)
         else:

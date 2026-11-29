@@ -788,7 +788,10 @@ class MainWindow(QMainWindow):
         self.task.completed.connect(self.generation_finished)
         self.task.failed.connect(self.generation_failed)
         self.update_actions()
-        self.report("Preparing benchmark…" if kind == "benchmark" else "Waiting for the model…")
+        if self.task_name not in self.running:
+            self.report("Loading model. The first run can take several minutes.")
+        else:
+            self.report("Preparing benchmark…" if kind == "benchmark" else "Waiting for the model…")
 
     def generation_event(self, event):
         if event.get("done"):
