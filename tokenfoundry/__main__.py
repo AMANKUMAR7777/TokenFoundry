@@ -18,7 +18,7 @@ def main():
     app = QApplication(sys.argv[:1])
     app.setOrganizationName("TokenFoundry")
     app.setApplicationName("TokenFoundry")
-    app.setApplicationVersion("0.1.0")
+    app.setApplicationVersion("0.1.1")
     app.setWindowIcon(QIcon(str(Path(__file__).with_name("icon.ico"))))
     apply_theme(app)
     directory = args.data_dir or Path(

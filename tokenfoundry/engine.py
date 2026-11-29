@@ -204,8 +204,8 @@ class Ollama(QObject):
             QNetworkRequest.Attribute.RedirectPolicyAttribute,
             QNetworkRequest.RedirectPolicy.ManualRedirectPolicy,
         )
-        timeout = 310_000 if route == "chat" else 120_000 if stream else 5_000
-        req.setTransferTimeout(timeout)
+        # Ollama can go quiet while loading a model or verifying downloaded weights.
+        req.setTransferTimeout(310_000 if stream else 5_000)
         if payload is None:
             reply = self.network.get(req)
         else:

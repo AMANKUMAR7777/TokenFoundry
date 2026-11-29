@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tokenfoundry"
-version = "0.1.0"
+version = "0.1.1"
 description = "Native desktop workspace for local Ollama models and coding"
 readme = "README.md"
 requires-python = ">=3.11"
