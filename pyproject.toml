@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenfoundry"
+version = "0.1.0"
+description = "Native desktop workspace for local Ollama models and coding"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PySide6-Essentials>=6.8,<7"]
+
+[project.gui-scripts]
+tokenfoundry = "tokenfoundry.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["tokenfoundry*"]
+
+[tool.setuptools.package-data]
+tokenfoundry = ["icon.ico"]
+
+[tool.ruff]
+line-length = 100
