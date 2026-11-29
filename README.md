@@ -42,9 +42,17 @@ The library offers these lower-memory variants. Disk sizes are approximate and e
 
 The Fast profile sets a 2,048-token context and keeps the model loaded for five minutes by default. Smaller quantizations trade some output quality for lower memory use. Larger models may spill into system RAM and generate more slowly. For example, the 14B preset's weights alone exceed a 4 GB GPU's memory. Compare throughput after the first run to see how the same model performs when already loaded.
 
-In a Windows smoke test on a GTX 1650 (4 GB) and Core i5-4570 with 12 GB RAM, the
-4B preset ran the 128-token benchmark at 15.1 tokens per second after loading.
-Ollama reported 72% GPU placement for that run.
+Measured on a GTX 1650 (4 GB) and Core i5-4570 with 12 GB RAM using the
+128-token benchmark and the Fast profile. Token rates exclude load time.
+
+| Model | Generation speed | GPU placement |
+| --- | ---: | ---: |
+| Qwen 3 4B | 15.1 tok/s | 72% |
+| Llama 3.1 8B | 18.1 tok/s | 92% |
+
+The first Llama 3.1 run took 147 seconds to load the model. Use the keep-loaded
+setting to reduce repeated load times when working with one model. The 9B and
+14B presets have no measured results on this PC yet.
 
 Other local Ollama models appear in the model picker after installation. The library accepts custom local Ollama tags. For local GGUF files, use [Ollama's Modelfile import](https://docs.ollama.com/import) and select the resulting installed model.
 
